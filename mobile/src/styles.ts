@@ -1,0 +1,28 @@
+import { StyleSheet } from 'react-native';
+
+export const styles = StyleSheet.create({
+  safe: { flex: 1, backgroundColor: '#f8fafc' },
+  container: { padding: 16, gap: 12 },
+  title: { fontSize: 22, fontWeight: '700', color: '#0f172a' },
+  subtitle: { fontSize: 12, color: '#475569' },
+  banner: { backgroundColor: '#ccfbf1', color: '#115e59', padding: 10, borderRadius: 8, fontWeight: '600', fontSize: 12 },
+  card: { backgroundColor: '#fff', borderRadius: 12, padding: 14, borderWidth: 1, borderColor: '#e2e8f0', gap: 8 },
+  heading: { fontSize: 16, fontWeight: '700', color: '#0f172a' },
+  subheading: { fontSize: 14, fontWeight: '700', color: '#0f766e', marginTop: 8 },
+  body: { fontSize: 13, color: '#334155' },
+  meta: { fontSize: 12, color: '#64748b' },
+  input: { borderWidth: 1, borderColor: '#cbd5e1', borderRadius: 8, padding: 8, fontSize: 13, backgroundColor: '#fff' },
+  row: { flexDirection: 'row', gap: 8, alignItems: 'center' },
+  rowBetween: { flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center' },
+  flex: { flex: 1 },
+  btn: { backgroundColor: '#0f766e', paddingVertical: 8, paddingHorizontal: 12, borderRadius: 8, alignItems: 'center' },
+  btnText: { color: '#fff', fontWeight: '600', fontSize: 13 },
+  btnOutline: { borderWidth: 1, borderColor: '#0f766e', paddingVertical: 7, paddingHorizontal: 10, borderRadius: 8, alignItems: 'center' },
+  btnOutlineText: { color: '#0f766e', fontWeight: '600', fontSize: 12 },
+  itemRow: { flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center', paddingVertical: 6, borderBottomWidth: 1, borderBottomColor: '#f1f5f9', gap: 8 },
+  itemTitle: { fontSize: 13, fontWeight: '600', color: '#0f172a' },
+  noteBox: { backgroundColor: '#f8fafc', padding: 10, borderRadius: 8, gap: 8 },
+  alertBox: { backgroundColor: '#ffe4e6', padding: 10, borderRadius: 8 },
+  alertTitle: { fontWeight: '700', color: '#be123c', fontSize: 13 },
+  alertText: { color: '#9f1239', fontSize: 12 },
+});

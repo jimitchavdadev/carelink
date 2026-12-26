@@ -1,0 +1,9 @@
+# Defect Register — CareLink
+
+| ID | Description | Severity | Affected Feature | Root Cause | Reproduction | Actual Fix | Verification Test | Status |
+|---|---|---|---|---|---|---|---|---|
+| CL-001 | `FAMILY` role could mutate medication adherence (`POST /api/medications/:id/take`) and saw `Taken` button | P1 | Family Portal RBAC | Missing `requireClinician` check & UI role guard | `POST /api/medications/{id}/take` as `family@carelink.local` | Added `requireClinician` middleware and `!isFamily` guard in `CarePlanCard.tsx` | `carelink.spec.ts` (`403`) | Fixed |
+| CL-002 | Unvalidated `:id` UUIDs & missing `carePlanId` check caused unhandled async errors | P1 | Visits, Meds, Escalations | Express 4 async routes without `validateUuidParam` or error middleware | `POST /api/visits/not-a-uuid/check-in` | Added `validateUuidParam`, `asyncHandler`, `404` `care_plans` check, global error handler | `carelink.spec.ts` (`400`/`404`) | Fixed |
+| CL-003 | Multi-table visit note + completion + escalation lacked DB transaction | P1 | Visit Notes | Sequential `pool.query` calls | Failure mid-handler leaves note without completion | Wrapped in `BEGIN`/`COMMIT`/`ROLLBACK` transaction (`clinical.ts`) | `carelink.spec.ts` | Fixed |
+| CL-004 | `app.ts` (254L) & `App.tsx` (248L) exceeded 200-line guideline; missing mobile `try/catch` | P2 | Maintainability & Mobile | Monolithic files | `wc -l` & network failure on mobile | Split into `middleware.ts`, `routes/clinical.ts`, `CarePlanCard.tsx`, `styles.ts`; added `try/catch` | `tsc --noEmit` & Jest | Fixed |
+| CL-005 | Wildcard CORS `origin: true` & static fallback `JWT_SECRET` | P2 | Security | Dev convenience | Inspect `app.ts` & `middleware.ts` | Restricted default CORS origins (`8081`, `19006`, `4105`); documented `JWT_SECRET` | Inspected | Fixed / Open (JWT) |
