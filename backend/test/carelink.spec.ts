@@ -97,5 +97,26 @@ describe('CareLink Escalation Unit & Live API Integration', () => {
       .set('Authorization', `Bearer ${nurseToken}`)
       .expect(200);
     expect(medRes.body.adherence_count).toBeGreaterThan(plan.medications[0].adherence_count);
+
+    // Family read-only RBAC also blocks medication mutation + invalid UUID returns 400 + missing carePlan returns 404
+    await request(app)
+      .post(`/api/medications/${medId}/take`)
+      .set('Authorization', `Bearer ${familyToken}`)
+      .expect(403);
+
+    await request(app)
+      .post('/api/visits/not-a-uuid/check-in')
+      .set('Authorization', `Bearer ${nurseToken}`)
+      .expect(400);
+
+    await request(app)
+      .post('/api/visits')
+      .set('Authorization', `Bearer ${nurseToken}`)
+      .send({
+        carePlanId: '00000000-0000-4000-8000-000000000000',
+        caregiverName: 'Samir Patel, RN',
+        scheduledAt: new Date().toISOString(),
+      })
+      .expect(404);
   });
 });
