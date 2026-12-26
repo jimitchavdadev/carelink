@@ -228,3 +228,7 @@ cd ../mobile && npm run lint && npm test
 1. Branch from `dev` (`git checkout -b feat/<topic>`).
 2. Keep Express and React Native source files under 200 lines.
 3. Run `npm run lint` and `npm test` in both `backend/` and `mobile/` before opening a pull request.
+
+## License
+
+Copyright 2026 Jimit Chavda. Licensed under the [Apache License, Version 2.0](LICENSE). See [NOTICE](NOTICE) and [mobile/LICENSE](mobile/LICENSE) for third-party Expo MIT template notices.

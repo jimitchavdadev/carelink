@@ -28,5 +28,6 @@
     "lint": "tsc --noEmit",
     "test": "jest"
   },
-  "private": true
+  "private": true,
+  "license": "Apache-2.0"
 }
