@@ -1,7 +1,14 @@
 import { NextFunction, Request, Response } from 'express';
 import jwt from 'jsonwebtoken';
 
-const JWT_SECRET = process.env.JWT_SECRET ?? 'carelink_local_jwt_secret_change_in_production_32chars';
+const JWT_SECRET = (() => {
+  const s = process.env.JWT_SECRET;
+  if (s && s.trim().length > 0) return s;
+  if (process.env.NODE_ENV === 'production') {
+    throw new Error('JWT_SECRET environment variable must be set in production');
+  }
+  return 'carelink_local_jwt_secret_change_in_production_32chars';
+})();
 const UUID_RE = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
 
 export interface AuthUser {
